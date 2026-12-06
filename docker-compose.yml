@@ -1,0 +1,126 @@
+# Distributed database for Riphah University (3 campuses), MongoDB 7.
+# Cluster (default):  docker compose up -d
+# Baseline:           docker compose up -d baseline      (profile: baseline)
+# Load generator:     docker compose run --rm loadgen ...  (profile: tools)
+name: riphah-ddb
+
+x-mongod: &mongod
+  image: mongo:7.0
+  restart: unless-stopped
+
+services:
+  # ---- cfgRS ----
+  cfg1:
+    <<: *mongod
+    command: ["mongod", "--configsvr", "--replSet", "cfgRS", "--port", "27019", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["cfg1-data:/data/db"]
+
+  cfg2:
+    <<: *mongod
+    command: ["mongod", "--configsvr", "--replSet", "cfgRS", "--port", "27019", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["cfg2-data:/data/db"]
+
+  cfg3:
+    <<: *mongod
+    command: ["mongod", "--configsvr", "--replSet", "cfgRS", "--port", "27019", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["cfg3-data:/data/db"]
+
+  # ---- shardMain ----
+  m1:
+    <<: *mongod
+    command: ["mongod", "--shardsvr", "--replSet", "shardMain", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["m1-data:/data/db"]
+
+  m2:
+    <<: *mongod
+    command: ["mongod", "--shardsvr", "--replSet", "shardMain", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["m2-data:/data/db"]
+
+  m3:
+    <<: *mongod
+    command: ["mongod", "--shardsvr", "--replSet", "shardMain", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["m3-data:/data/db"]
+
+  # ---- shardLahore ----
+  l1:
+    <<: *mongod
+    command: ["mongod", "--shardsvr", "--replSet", "shardLahore", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["l1-data:/data/db"]
+
+  l2:
+    <<: *mongod
+    command: ["mongod", "--shardsvr", "--replSet", "shardLahore", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["l2-data:/data/db"]
+
+  l3:
+    <<: *mongod
+    command: ["mongod", "--shardsvr", "--replSet", "shardLahore", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["l3-data:/data/db"]
+
+  # ---- shardFaisalabad ----
+  f1:
+    <<: *mongod
+    command: ["mongod", "--shardsvr", "--replSet", "shardFaisalabad", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["f1-data:/data/db"]
+
+  f2:
+    <<: *mongod
+    command: ["mongod", "--shardsvr", "--replSet", "shardFaisalabad", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["f2-data:/data/db"]
+
+  f3:
+    <<: *mongod
+    command: ["mongod", "--shardsvr", "--replSet", "shardFaisalabad", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["f3-data:/data/db"]
+
+  # ---- query router ----
+  mongos:
+    image: mongo:7.0
+    restart: unless-stopped
+    depends_on: [cfg1, cfg2, cfg3]
+    ports: ["27017:27017"]
+    entrypoint: ["bash", "-c"]
+    command:
+      - >-
+        until mongosh --quiet --host cfg1 --port 27019 --eval "quit(db.hello().primary ? 0 : 1)" >/dev/null 2>&1; do sleep 2; done;
+        exec mongos --configdb cfgRS/cfg1:27019,cfg2:27019,cfg3:27019 --bind_ip_all --port 27017
+
+  # ---- one-shot cluster initialisation (replica sets, shards, zones) ----
+  init:
+    image: mongo:7.0
+    restart: "no"
+    depends_on: [cfg1, cfg2, cfg3, m1, m2, m3, l1, l2, l3, f1, f2, f3, mongos]
+    volumes: ["./scripts:/scripts:ro"]
+    entrypoint: ["bash", "/scripts/init-cluster.sh"]
+
+  # ---- single node baseline (same cache size per mongod as the cluster) ----
+  baseline:
+    image: mongo:7.0
+    profiles: ["baseline"]
+    command: ["mongod", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    ports: ["27117:27017"]
+    volumes: ["baseline-data:/data/db"]
+
+  # ---- load generator / data generator / chart tool ----
+  loadgen:
+    build: ./tools
+    profiles: ["tools"]
+    working_dir: /app
+    volumes:
+      - ./src:/app/src:ro
+      - ./results:/app/results
+
+volumes:
+  cfg1-data:
+  cfg2-data:
+  cfg3-data:
+  m1-data:
+  m2-data:
+  m3-data:
+  l1-data:
+  l2-data:
+  l3-data:
+  f1-data:
+  f2-data:
+  f3-data:
+  baseline-data:
