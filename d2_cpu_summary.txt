@@ -1,0 +1,20 @@
+CPU use during a 16-client cluster run (label cluster_cpu2, 40 s, 1,231.7 ops/s, avg 12.923 ms, p95 29.417 ms)
+Raw docker stats readings: results/d2_cpu_stats_v2.txt (four readings, container CPU % where 100% is one CPU; 8 CPUs = 800%).
+The unrelated container dbnode (about 0.4%) is excluded.
+
+Total in use per reading: 728.9, 705.1, 714.5, 710.4 percent
+Mean 714.7 percent = 89.3 percent of the 800 percent available (range 705.1 to 728.9)
+
+Per container, mean and range over the four readings (percent of one CPU):
+  Main primary m1            169.6   158.9 to 186.5
+  Load generator             110.6    98.9 to 124.0
+  Lahore primary l1          102.2    97.2 to 115.6
+  Router mongos               91.0    86.7 to 94.2
+  Faisalabad primary f1       73.6    65.2 to 80.3
+  Six secondaries (together) 162.6    (each 14.8 to 35.5)
+  Three config servers        5.0     (together)
+
+Derived estimate: 714.7 percent / 1,231.7 ops/s = about 5.8 ms of CPU time per operation, including the load generator.
+
+Earlier reading (first session, slower laptop, cluster at about 691 ops/s): 450 of 800 percent (56 percent).
+It was repeated at the final speed because the laptop was slower during the first session.

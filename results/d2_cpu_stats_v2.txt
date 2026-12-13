@@ -1,0 +1,68 @@
+CONTAINER ID   NAME                                  CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+68e0240f9b6d   riphah-ddb-loadgen-run-dedca31973eb   106.56%   424MiB / 15.45GiB     2.68%     37.9MB / 7.89MB   0B / 0B           66
+6bd8b72f19f5   riphah-ddb-mongos-1                   86.69%    34.25MiB / 15.45GiB   0.22%     1.9GB / 3.63GB    1.96GB / 42.6MB   81
+6717f3054c95   riphah-ddb-f2-1                       21.88%    140.7MiB / 15.45GiB   0.89%     1.18GB / 1.18GB   461MB / 18.6GB    133
+99e37cbcaf34   riphah-ddb-l1-1                       115.62%   252.2MiB / 15.45GiB   1.59%     1.54GB / 1.56GB   843MB / 18.6GB    136
+96454d545f4a   riphah-ddb-l2-1                       22.27%    163.8MiB / 15.45GiB   1.04%     1.23GB / 1.07GB   359MB / 18.3GB    130
+a326bea03810   riphah-ddb-l3-1                       32.22%    156.2MiB / 15.45GiB   0.99%     1.28GB / 1.3GB    418MB / 17.5GB    131
+bb2413391ccd   riphah-ddb-m1-1                       186.54%   348MiB / 15.45GiB     2.20%     1.91GB / 1.94GB   706MB / 24GB      142
+5fabfa3f5076   riphah-ddb-cfg1-1                     1.15%     102.5MiB / 15.45GiB   0.65%     1.86GB / 2.01GB   1.55GB / 36.3GB   148
+8fac9d9e6b46   riphah-ddb-f1-1                       77.49%    183.7MiB / 15.45GiB   1.16%     1.43GB / 1.51GB   1.22GB / 17.2GB   146
+0f506134832e   riphah-ddb-cfg2-1                     1.19%     98.32MiB / 15.45GiB   0.62%     1.69GB / 1.71GB   428MB / 30.7GB    141
+077b8e78f734   riphah-ddb-m2-1                       33.26%    213.4MiB / 15.45GiB   1.35%     1.25GB / 1.12GB   439MB / 23GB      141
+00d5fc299c54   riphah-ddb-m3-1                       29.18%    218.1MiB / 15.45GiB   1.38%     1.24GB / 1.16GB   560MB / 23.4GB    138
+b14bdc6c9ae8   riphah-ddb-f3-1                       13.50%    140.9MiB / 15.45GiB   0.89%     1.08GB / 1.06GB   410MB / 17.6GB    133
+86db078351c9   riphah-ddb-cfg3-1                     1.32%     101MiB / 15.45GiB     0.64%     1.52GB / 1.55GB   478MB / 31GB      143
+e7b9d24fa7e5   dbnode                                0.39%     37.29MiB / 15.45GiB   0.24%     6.89MB / 126B     253MB / 279MB     37
+
+CONTAINER ID   NAME                                  CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+68e0240f9b6d   riphah-ddb-loadgen-run-dedca31973eb   98.90%    424.1MiB / 15.45GiB   2.68%     53.2MB / 11.1MB   0B / 0B           66
+6bd8b72f19f5   riphah-ddb-mongos-1                   94.23%    34.57MiB / 15.45GiB   0.22%     1.92GB / 3.66GB   1.96GB / 42.6MB   81
+6717f3054c95   riphah-ddb-f2-1                       25.48%    141.2MiB / 15.45GiB   0.89%     1.18GB / 1.18GB   461MB / 18.6GB    134
+99e37cbcaf34   riphah-ddb-l1-1                       98.52%    250.6MiB / 15.45GiB   1.58%     1.54GB / 1.57GB   843MB / 18.7GB    136
+96454d545f4a   riphah-ddb-l2-1                       20.19%    164.5MiB / 15.45GiB   1.04%     1.23GB / 1.07GB   359MB / 18.3GB    130
+a326bea03810   riphah-ddb-l3-1                       33.27%    157.1MiB / 15.45GiB   0.99%     1.28GB / 1.3GB    418MB / 17.5GB    131
+bb2413391ccd   riphah-ddb-m1-1                       169.60%   349.8MiB / 15.45GiB   2.21%     1.91GB / 1.95GB   706MB / 24.1GB    142
+5fabfa3f5076   riphah-ddb-cfg1-1                     1.13%     102.7MiB / 15.45GiB   0.65%     1.86GB / 2.01GB   1.55GB / 36.3GB   148
+8fac9d9e6b46   riphah-ddb-f1-1                       80.33%    184.1MiB / 15.45GiB   1.16%     1.43GB / 1.51GB   1.22GB / 17.3GB   146
+0f506134832e   riphah-ddb-cfg2-1                     1.19%     98.38MiB / 15.45GiB   0.62%     1.69GB / 1.71GB   428MB / 30.7GB    142
+077b8e78f734   riphah-ddb-m2-1                       36.04%    213MiB / 15.45GiB     1.35%     1.25GB / 1.12GB   439MB / 23GB      142
+00d5fc299c54   riphah-ddb-m3-1                       29.52%    219.1MiB / 15.45GiB   1.38%     1.25GB / 1.16GB   560MB / 23.5GB    139
+b14bdc6c9ae8   riphah-ddb-f3-1                       15.51%    141.8MiB / 15.45GiB   0.90%     1.09GB / 1.06GB   410MB / 17.6GB    135
+86db078351c9   riphah-ddb-cfg3-1                     1.23%     101MiB / 15.45GiB     0.64%     1.52GB / 1.55GB   478MB / 31GB      144
+e7b9d24fa7e5   dbnode                                0.39%     37.29MiB / 15.45GiB   0.24%     6.89MB / 126B     253MB / 279MB     37
+
+CONTAINER ID   NAME                                  CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+68e0240f9b6d   riphah-ddb-loadgen-run-dedca31973eb   113.14%   425.5MiB / 15.45GiB   2.69%     75.5MB / 15.7MB   0B / 0B           66
+6bd8b72f19f5   riphah-ddb-mongos-1                   90.43%    34.57MiB / 15.45GiB   0.22%     1.93GB / 3.69GB   1.96GB / 42.6MB   81
+6717f3054c95   riphah-ddb-f2-1                       22.20%    140.9MiB / 15.45GiB   0.89%     1.18GB / 1.18GB   461MB / 18.6GB    135
+99e37cbcaf34   riphah-ddb-l1-1                       97.23%    251.2MiB / 15.45GiB   1.59%     1.55GB / 1.57GB   843MB / 18.7GB    136
+96454d545f4a   riphah-ddb-l2-1                       20.44%    163.4MiB / 15.45GiB   1.03%     1.23GB / 1.07GB   359MB / 18.4GB    132
+a326bea03810   riphah-ddb-l3-1                       35.87%    157.1MiB / 15.45GiB   0.99%     1.29GB / 1.3GB    418MB / 17.6GB    135
+bb2413391ccd   riphah-ddb-m1-1                       163.57%   357.5MiB / 15.45GiB   2.26%     1.92GB / 1.96GB   706MB / 24.1GB    143
+5fabfa3f5076   riphah-ddb-cfg1-1                     2.51%     103.1MiB / 15.45GiB   0.65%     1.86GB / 2.01GB   1.55GB / 36.3GB   148
+8fac9d9e6b46   riphah-ddb-f1-1                       71.48%    185MiB / 15.45GiB     1.17%     1.44GB / 1.52GB   1.22GB / 17.3GB   147
+0f506134832e   riphah-ddb-cfg2-1                     2.78%     98.64MiB / 15.45GiB   0.62%     1.69GB / 1.71GB   428MB / 30.7GB    142
+077b8e78f734   riphah-ddb-m2-1                       37.92%    211.2MiB / 15.45GiB   1.33%     1.25GB / 1.12GB   439MB / 23.1GB    142
+00d5fc299c54   riphah-ddb-m3-1                       37.95%    220.5MiB / 15.45GiB   1.39%     1.25GB / 1.16GB   560MB / 23.6GB    140
+b14bdc6c9ae8   riphah-ddb-f3-1                       16.22%    140.9MiB / 15.45GiB   0.89%     1.09GB / 1.06GB   410MB / 17.7GB    135
+86db078351c9   riphah-ddb-cfg3-1                     2.74%     101.2MiB / 15.45GiB   0.64%     1.52GB / 1.55GB   478MB / 31GB      144
+e7b9d24fa7e5   dbnode                                0.39%     37.29MiB / 15.45GiB   0.24%     6.89MB / 126B     253MB / 279MB     37
+
+CONTAINER ID   NAME                                  CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+68e0240f9b6d   riphah-ddb-loadgen-run-dedca31973eb   123.96%   425.2MiB / 15.45GiB   2.69%     91.8MB / 19MB     0B / 0B           66
+6bd8b72f19f5   riphah-ddb-mongos-1                   92.63%    34.35MiB / 15.45GiB   0.22%     1.94GB / 3.72GB   1.96GB / 42.6MB   80
+6717f3054c95   riphah-ddb-f2-1                       22.50%    141.2MiB / 15.45GiB   0.89%     1.19GB / 1.18GB   461MB / 18.7GB    136
+99e37cbcaf34   riphah-ddb-l1-1                       97.61%    246.1MiB / 15.45GiB   1.56%     1.55GB / 1.58GB   843MB / 18.8GB    136
+96454d545f4a   riphah-ddb-l2-1                       24.36%    158.9MiB / 15.45GiB   1.00%     1.23GB / 1.07GB   359MB / 18.4GB    132
+a326bea03810   riphah-ddb-l3-1                       40.71%    156.8MiB / 15.45GiB   0.99%     1.29GB / 1.3GB    418MB / 17.6GB    135
+bb2413391ccd   riphah-ddb-m1-1                       158.87%   358.1MiB / 15.45GiB   2.26%     1.92GB / 1.97GB   706MB / 24.2GB    145
+5fabfa3f5076   riphah-ddb-cfg1-1                     1.71%     103.1MiB / 15.45GiB   0.65%     1.86GB / 2.01GB   1.55GB / 36.3GB   148
+8fac9d9e6b46   riphah-ddb-f1-1                       65.23%    184.8MiB / 15.45GiB   1.17%     1.44GB / 1.52GB   1.22GB / 17.3GB   147
+0f506134832e   riphah-ddb-cfg2-1                     1.51%     98.65MiB / 15.45GiB   0.62%     1.69GB / 1.71GB   428MB / 30.7GB    142
+077b8e78f734   riphah-ddb-m2-1                       33.41%    210.3MiB / 15.45GiB   1.33%     1.25GB / 1.12GB   439MB / 23.2GB    142
+00d5fc299c54   riphah-ddb-m3-1                       32.54%    220.2MiB / 15.45GiB   1.39%     1.25GB / 1.16GB   560MB / 23.7GB    140
+b14bdc6c9ae8   riphah-ddb-f3-1                       13.95%    141.1MiB / 15.45GiB   0.89%     1.09GB / 1.06GB   410MB / 17.7GB    136
+86db078351c9   riphah-ddb-cfg3-1                     1.44%     100.9MiB / 15.45GiB   0.64%     1.52GB / 1.55GB   478MB / 31GB      145
+e7b9d24fa7e5   dbnode                                0.40%     37.29MiB / 15.45GiB   0.24%     6.89MB / 126B     253MB / 279MB     37
+

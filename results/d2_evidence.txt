@@ -1,0 +1,214 @@
+Deliverable 2 evidence for database "riphah", generated 2026-12-13T14:49:18.413Z
+
+==============================================================================
+1. DATA PER SHARD (one row per shard, read from $collStats through mongos)
+==============================================================================
+Campus sizes in the brief: Main 50%, Lahore 30%, Faisalabad 20%.
+
+riphah.students   shard key {"campus":1,"sid":1}
+  shard               documents   % docs        data   % data
+  shardFaisalabad         6,000    20.0%     0.69 MB    20.0%
+  shardLahore             9,000    30.0%     1.03 MB    30.0%
+  shardMain              15,000    50.0%     1.72 MB    50.0%
+  total                  30,000   100.0%     3.44 MB   100.0%
+
+riphah.enrollments   shard key {"campus":1,"sid":1}
+  shard               documents   % docs        data   % data
+  shardFaisalabad        48,000    20.0%     4.22 MB    20.0%
+  shardLahore            72,000    30.0%     6.33 MB    30.0%
+  shardMain             120,000    50.0%    10.54 MB    50.0%
+  total                 240,000   100.0%    21.08 MB   100.0%
+
+riphah.courses   shard key {"campus":1,"cid":1}
+  shard               documents   % docs        data   % data
+  shardFaisalabad           180    20.0%     0.02 MB    20.0%
+  shardLahore               270    30.0%     0.03 MB    30.1%
+  shardMain                 450    50.0%     0.04 MB    49.9%
+  total                     900   100.0%     0.09 MB   100.0%
+
+riphah.faculty_public   shard key {"site":1,"fid":1}
+  shard               documents   % docs        data   % data
+  shardFaisalabad         1,200    33.3%     0.19 MB    33.3%
+  shardLahore             1,200    33.3%     0.19 MB    33.3%
+  shardMain               1,200    33.3%     0.19 MB    33.3%
+  total                   3,600   100.0%     0.58 MB   100.0%
+
+riphah.faculty_payroll   (not sharded, lives on the primary shard)
+  shard               documents   % docs        data   % data
+  shardMain               1,200   100.0%     0.12 MB   100.0%
+  total                   1,200   100.0%     0.12 MB   100.0%
+
+==============================================================================
+2. CHUNKS PER SHARD (from config.chunks)
+==============================================================================
+students        shardFaisalabad = 1     shardLahore = 1     shardMain = 3
+enrollments     shardFaisalabad = 1     shardLahore = 1     shardMain = 3
+courses         shardFaisalabad = 1     shardLahore = 1     shardMain = 3
+faculty_public  shardFaisalabad = 1     shardLahore = 1     shardMain = 3
+
+==============================================================================
+3. getShardDistribution() OUTPUT
+==============================================================================
+
+db.students.getShardDistribution()
+{
+  'Shard shardFaisalabad at shardFaisalabad/f1:27018,f2:27018,f3:27018': {
+    data: '705KiB',
+    docs: 6000,
+    chunks: 1,
+    'estimated data per chunk': '705KiB',
+    'estimated docs per chunk': 6000
+  },
+  'Shard shardLahore at shardLahore/l1:27018,l2:27018,l3:27018': {
+    data: '1.03MiB',
+    docs: 9000,
+    chunks: 1,
+    'estimated data per chunk': '1.03MiB',
+    'estimated docs per chunk': 9000
+  },
+  'Shard shardMain at shardMain/m1:27018,m2:27018,m3:27018': {
+    data: '1.72MiB',
+    docs: 15000,
+    chunks: 3,
+    'estimated data per chunk': '587KiB',
+    'estimated docs per chunk': 5000
+  },
+  Totals: {
+    data: '3.44MiB',
+    docs: 30000,
+    chunks: 5,
+    'Shard shardFaisalabad': [
+      '20.01 % data',
+      '20 % docs in cluster',
+      '120B avg obj size on shard'
+    ],
+    'Shard shardLahore': [
+      '29.99 % data',
+      '30 % docs in cluster',
+      '120B avg obj size on shard'
+    ],
+    'Shard shardMain': [
+      '49.98 % data',
+      '50 % docs in cluster',
+      '120B avg obj size on shard'
+    ]
+  }
+}
+
+db.enrollments.getShardDistribution()
+{
+  'Shard shardLahore at shardLahore/l1:27018,l2:27018,l3:27018': {
+    data: '6.32MiB',
+    docs: 72000,
+    chunks: 1,
+    'estimated data per chunk': '6.32MiB',
+    'estimated docs per chunk': 72000
+  },
+  'Shard shardFaisalabad at shardFaisalabad/f1:27018,f2:27018,f3:27018': {
+    data: '4.21MiB',
+    docs: 48000,
+    chunks: 1,
+    'estimated data per chunk': '4.21MiB',
+    'estimated docs per chunk': 48000
+  },
+  'Shard shardMain at shardMain/m1:27018,m2:27018,m3:27018': {
+    data: '10.54MiB',
+    docs: 120000,
+    chunks: 3,
+    'estimated data per chunk': '3.51MiB',
+    'estimated docs per chunk': 40000
+  },
+  Totals: {
+    data: '21.08MiB',
+    docs: 240000,
+    chunks: 5,
+    'Shard shardLahore': [
+      '30 % data',
+      '30 % docs in cluster',
+      '92B avg obj size on shard'
+    ],
+    'Shard shardFaisalabad': [
+      '19.99 % data',
+      '20 % docs in cluster',
+      '92B avg obj size on shard'
+    ],
+    'Shard shardMain': [
+      '49.99 % data',
+      '50 % docs in cluster',
+      '92B avg obj size on shard'
+    ]
+  }
+}
+
+==============================================================================
+4. REPLICATION INSIDE EACH SHARD (documents counted on every member, connected to that member directly)
+==============================================================================
+
+shardMain
+  member  role               students     enrollments         courses  faculty_public faculty_payroll
+  m1      PRIMARY              15,000         120,000             450           1,200           1,200
+  m2      SECONDARY            15,000         120,000             450           1,200           1,200
+  m3      SECONDARY            15,000         120,000             450           1,200           1,200
+  MATCH: the three members hold identical document counts in every collection
+  rs.status: m1:27018  PRIMARY    optime 2026-12-13T14:49:13.000Z
+  rs.status: m2:27018  SECONDARY  optime 2026-12-13T14:49:13.000Z
+  rs.status: m3:27018  SECONDARY  optime 2026-12-13T14:49:13.000Z
+
+shardLahore
+  member  role               students     enrollments         courses  faculty_public faculty_payroll
+  l1      PRIMARY               9,000          72,000             270           1,200               0
+  l2      SECONDARY             9,000          72,000             270           1,200               0
+  l3      SECONDARY             9,000          72,000             270           1,200               0
+  MATCH: the three members hold identical document counts in every collection
+  rs.status: l1:27018  PRIMARY    optime 2026-12-13T14:49:13.000Z
+  rs.status: l2:27018  SECONDARY  optime 2026-12-13T14:49:13.000Z
+  rs.status: l3:27018  SECONDARY  optime 2026-12-13T14:49:13.000Z
+
+shardFaisalabad
+  member  role               students     enrollments         courses  faculty_public faculty_payroll
+  f1      PRIMARY               6,000          48,000             180           1,200               0
+  f2      SECONDARY             6,000          48,000             180           1,200               0
+  f3      SECONDARY             6,000          48,000             180           1,200               0
+  MATCH: the three members hold identical document counts in every collection
+  rs.status: f1:27018  PRIMARY    optime 2026-12-13T14:49:12.000Z
+  rs.status: f2:27018  SECONDARY  optime 2026-12-13T14:49:12.000Z
+  rs.status: f3:27018  SECONDARY  optime 2026-12-13T14:49:12.000Z
+
+REPLICATION RESULT: all 9 shard members match their shard peers
+
+==============================================================================
+5. QUERY ROUTING (explain with executionStats, run through mongos)
+==============================================================================
+
+Q2 student schedule (targeted, the most frequent query: campus and sid are the shard key)
+  query : db.enrollments.find({"campus":"L","sid":15500})
+  router stage : SINGLE_SHARD
+  shards used  : 1 (shardLahore)
+    shardLahore      FETCH > IXSCAN [campus_1_sid_1]
+  documents returned 8, keys examined 8, documents examined 8, server time 15 ms
+
+Q4 faculty directory at Lahore (targeted: site is the shard key prefix)
+  query : db.faculty_public.find({"site":"L"})
+  router stage : SINGLE_SHARD
+  shards used  : 1 (shardLahore)
+    shardLahore      FETCH > SHARDING_FILTER > IXSCAN [site_1_fid_1]
+  documents returned 1200, keys examined 1200, documents examined 1200, server time 4 ms
+
+Q1 low CGPA at Faisalabad (targeted: campus is the shard key prefix)
+  query : db.students.find({"campus":"F","cgpa":{"$lt":2}})
+  router stage : SINGLE_SHARD
+  shards used  : 1 (shardFaisalabad)
+    shardFaisalabad  SHARDING_FILTER > FETCH > IXSCAN [campus_1_cgpa_1]
+  documents returned 384, keys examined 384, documents examined 384, server time 2 ms
+
+Q3 course roster (scatter-gather: course id alone is not a prefix of the shard key)
+  query : db.enrollments.find({"cid":5})
+  router stage : SHARD_MERGE
+  shards used  : 3 (shardLahore, shardFaisalabad, shardMain)
+    shardLahore      SHARDING_FILTER > FETCH > IXSCAN [cid_1]
+    shardFaisalabad  SHARDING_FILTER > FETCH > IXSCAN [cid_1]
+    shardMain        SHARDING_FILTER > FETCH > IXSCAN [cid_1]
+  documents returned 275, keys examined 275, documents examined 275, server time 2 ms
+
+ROUTING RESULT: Q2 -> 1 shard, Q4 -> 1 shard, Q1 -> 1 shard, Q3 -> 3 shards
+END OF EVIDENCE

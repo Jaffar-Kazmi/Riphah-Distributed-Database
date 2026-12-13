@@ -90,7 +90,7 @@ services:
     image: mongo:7.0
     restart: "no"
     depends_on: [cfg1, cfg2, cfg3, m1, m2, m3, l1, l2, l3, f1, f2, f3, mongos]
-    volumes: ["./scripts:/scripts:ro"]
+    volumes: ["./scripts:/scripts:ro", "./results:/results"]
     entrypoint: ["bash", "/scripts/init-cluster.sh"]
 
   # ---- single node baseline (same cache size per mongod as the cluster) ----

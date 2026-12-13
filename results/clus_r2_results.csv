@@ -1,0 +1,5 @@
+system,clients,duration_s,ops,errors,throughput_ops_s,avg_latency_ms,p95_latency_ms
+clus_r2,1,60,20229,0,337.1,2.954,10.344
+clus_r2,4,60,53957,0,899.3,4.427,12.884
+clus_r2,8,60,64083,0,1068.0,7.464,20.44
+clus_r2,16,60,72274,0,1204.6,13.224,31.756

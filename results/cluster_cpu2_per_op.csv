@@ -1,0 +1,9 @@
+system,clients,operation,count,avg_latency_ms,p95_latency_ms
+cluster_cpu2,16,Q2_student_courses,22261,6.312,13.133
+cluster_cpu2,16,Q4_faculty_directory,9623,7.362,14.703
+cluster_cpu2,16,Q3_course_roster,2462,20.788,34.959
+cluster_cpu2,16,Q1_low_cgpa,1480,9.28,17.783
+cluster_cpu2,16,Q6_active_per_program,485,171.323,249.866
+cluster_cpu2,16,Q5_payroll_report,511,7.14,14.446
+cluster_cpu2,16,W1_enroll_student,7537,24.929,37.52
+cluster_cpu2,16,W2_update_grade,4908,17.476,32.266

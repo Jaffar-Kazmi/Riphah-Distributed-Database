@@ -1,0 +1,9 @@
+system,clients,operation,count,avg_latency_ms,p95_latency_ms
+live_demo,4,Q2_student_courses,3842,1.906,3.169
+live_demo,4,Q4_faculty_directory,1686,2.428,3.834
+live_demo,4,Q3_course_roster,421,6.398,11.029
+live_demo,4,Q1_low_cgpa,256,3.323,4.909
+live_demo,4,Q6_active_per_program,89,73.896,110.168
+live_demo,4,Q5_payroll_report,95,2.0,3.178
+live_demo,4,W1_enroll_student,1324,11.014,16.54
+live_demo,4,W2_update_grade,848,4.117,11.406

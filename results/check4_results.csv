@@ -1,0 +1,2 @@
+system,clients,duration_s,ops,errors,throughput_ops_s,avg_latency_ms,p95_latency_ms
+check4,4,60,49132,0,818.9,4.859,14.185

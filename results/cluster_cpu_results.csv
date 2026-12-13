@@ -1,0 +1,2 @@
+system,clients,duration_s,ops,errors,throughput_ops_s,avg_latency_ms,p95_latency_ms
+cluster_cpu,16,40,27633,0,690.8,23.042,52.524

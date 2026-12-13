@@ -1,0 +1,5 @@
+system,clients,duration_s,ops,errors,throughput_ops_s,avg_latency_ms,p95_latency_ms
+base_r3,1,60,36480,0,608.0,1.635,7.102
+base_r3,4,60,89898,0,1498.3,2.657,10.326
+base_r3,8,60,153877,0,2564.6,3.101,10.468
+base_r3,16,60,209529,0,3492.2,4.551,12.289

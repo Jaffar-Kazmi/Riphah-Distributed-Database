@@ -1,0 +1,9 @@
+system,clients,operation,count,avg_latency_ms,p95_latency_ms
+check4,4,Q2_student_courses,21977,1.849,2.792
+check4,4,Q4_faculty_directory,9790,2.371,3.454
+check4,4,Q3_course_roster,2442,6.094,8.404
+check4,4,Q1_low_cgpa,1453,3.077,4.428
+check4,4,Q6_active_per_program,450,78.113,100.831
+check4,4,Q5_payroll_report,496,1.944,2.865
+check4,4,W1_enroll_student,7471,12.388,19.34
+check4,4,W2_update_grade,5053,5.317,14.95

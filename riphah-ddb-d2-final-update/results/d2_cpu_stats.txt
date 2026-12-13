@@ -1,0 +1,88 @@
+CPU use during the cluster benchmark with 16 clients, read with docker stats
+Taken on 2026-12-13 while this ran (cluster already loaded, label keeps the real results files untouched):
+  docker compose run --rm -T loadgen python src/bench.py --target cluster --clients 16 --duration 40 --warmup 5 --label cluster_cpu
+Four readings about 7 seconds apart, as printed by:  docker stats --no-stream --format "table {{.Name}}\t{{.CPUPerc}}"
+In docker stats, 100% is one CPU. Docker Desktop was given 8 CPUs, so 800% means every CPU fully busy.
+
+READING 1
+NAME                                  CPU %
+riphah-ddb-loadgen-run-38e9514f952b   77.02%
+riphah-ddb-mongos-1                   63.58%
+riphah-ddb-f2-1                       21.06%
+riphah-ddb-l1-1                       67.02%
+riphah-ddb-l2-1                       22.12%
+riphah-ddb-l3-1                       25.61%
+riphah-ddb-m1-1                       106.36%
+riphah-ddb-cfg1-1                     1.95%
+riphah-ddb-f1-1                       55.63%
+riphah-ddb-cfg2-1                     2.12%
+riphah-ddb-m2-1                       20.90%
+riphah-ddb-m3-1                       20.62%
+riphah-ddb-f3-1                       13.15%
+riphah-ddb-cfg3-1                     2.09%
+dbnode                                0.41%
+
+READING 2
+NAME                                  CPU %
+riphah-ddb-loadgen-run-38e9514f952b   60.00%
+riphah-ddb-mongos-1                   52.96%
+riphah-ddb-f2-1                       20.38%
+riphah-ddb-l1-1                       58.80%
+riphah-ddb-l2-1                       12.98%
+riphah-ddb-l3-1                       20.56%
+riphah-ddb-m1-1                       85.70%
+riphah-ddb-cfg1-1                     1.71%
+riphah-ddb-f1-1                       39.65%
+riphah-ddb-cfg2-1                     1.77%
+riphah-ddb-m2-1                       18.83%
+riphah-ddb-m3-1                       17.57%
+riphah-ddb-f3-1                       8.80%
+riphah-ddb-cfg3-1                     1.70%
+dbnode                                0.44%
+
+READING 3
+NAME                                  CPU %
+riphah-ddb-loadgen-run-38e9514f952b   57.89%
+riphah-ddb-mongos-1                   49.67%
+riphah-ddb-f2-1                       11.90%
+riphah-ddb-l1-1                       64.50%
+riphah-ddb-l2-1                       13.40%
+riphah-ddb-l3-1                       17.94%
+riphah-ddb-m1-1                       113.37%
+riphah-ddb-cfg1-1                     1.04%
+riphah-ddb-f1-1                       45.42%
+riphah-ddb-cfg2-1                     1.07%
+riphah-ddb-m2-1                       18.56%
+riphah-ddb-m3-1                       19.30%
+riphah-ddb-f3-1                       8.64%
+riphah-ddb-cfg3-1                     1.08%
+dbnode                                0.46%
+
+READING 4
+NAME                                  CPU %
+riphah-ddb-loadgen-run-38e9514f952b   57.02%
+riphah-ddb-mongos-1                   50.77%
+riphah-ddb-f2-1                       11.50%
+riphah-ddb-l1-1                       80.97%
+riphah-ddb-l2-1                       11.45%
+riphah-ddb-l3-1                       17.07%
+riphah-ddb-m1-1                       137.31%
+riphah-ddb-cfg1-1                     2.39%
+riphah-ddb-f1-1                       56.29%
+riphah-ddb-cfg2-1                     1.65%
+riphah-ddb-m2-1                       18.48%
+riphah-ddb-m3-1                       21.72%
+riphah-ddb-f3-1                       7.44%
+riphah-ddb-cfg3-1                     1.25%
+dbnode                                0.40%
+
+SUMMARY (computed from the four readings above; the container named dbnode is not part of this project, about 0.4%, and is left out of the totals)
+  reading 1: total  499.2% of 800%  (62.4% of capacity)
+  reading 2: total  401.4% of 800%  (50.2% of capacity)
+  reading 3: total  423.8% of 800%  (53.0% of capacity)
+  reading 4: total  475.3% of 800%  (59.4% of capacity)
+  mean total: 449.9% of 800%  (56.2% of capacity), lowest 401.4%, highest 499.2%
+  mean per container: Main primary m1 111%, Lahore primary l1 68%, Faisalabad primary f1 49%, router 54%, load generator 63%
+  mean of the six secondaries: 17% each; three config servers together: 5%
+  Reading: the 8 CPUs were not saturated (about 56% in use), so CPU shortage alone does not explain why the cluster slows down as clients are added.
+  Not measured: disk use, and scheduling delay inside the Docker virtual machine.

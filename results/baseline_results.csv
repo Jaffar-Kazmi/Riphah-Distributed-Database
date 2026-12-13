@@ -1,5 +1,5 @@
 system,clients,duration_s,ops,errors,throughput_ops_s,avg_latency_ms,p95_latency_ms
-baseline,1,60,15819,0,263.6,3.756,6.489
-baseline,4,60,53018,0,883.6,4.485,8.546
-baseline,8,60,103744,0,1729.1,4.596,12.443
-baseline,16,60,167951,0,2799.2,5.679,14.047
+baseline,1,60,36915,0,615.2,1.62,7.102
+baseline,4,60,89898,0,1498.3,2.657,10.326
+baseline,8,60,153877,0,2564.6,3.101,10.476
+baseline,16,60,211923,0,3532.1,4.499,11.798
