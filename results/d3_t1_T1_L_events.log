@@ -1,0 +1,15 @@
+T1 run=T1_L  shard=shardLahore  primary to kill=l1
+l1:27018 PRIMARY 2026-12-14T08:02:24.000Z
+l2:27018 SECONDARY 2026-12-14T08:02:14.000Z
+l3:27018 SECONDARY 2026-12-14T08:02:14.000Z
+KILL l1 at 13:02:41
+ Container riphah-ddb-l1-1 Killing 
+ Container riphah-ddb-l1-1 Killed 
+writers finished at 13:03:26
+starting l1 again at 13:03:26
+ Container riphah-ddb-l1-1 Starting 
+ Container riphah-ddb-l1-1 Started 
+members after recovery:
+l1:27018 PRIMARY 2026-12-14T08:04:11.000Z
+l2:27018 SECONDARY 2026-12-14T08:04:11.000Z
+l3:27018 SECONDARY 2026-12-14T08:04:11.000Z

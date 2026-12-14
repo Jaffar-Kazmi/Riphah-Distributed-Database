@@ -1,0 +1,7 @@
+T4 bonus: stop the only router (mongos) for 15 seconds
+STOP mongos at 13:11:36
+ Container riphah-ddb-mongos-1 Stopping 
+ Container riphah-ddb-mongos-1 Stopped 
+START mongos at 13:12:01
+ Container riphah-ddb-mongos-1 Starting 
+ Container riphah-ddb-mongos-1 Started 

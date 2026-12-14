@@ -83,7 +83,7 @@ No. We measured the cluster only, so we cannot say how much CPU the single node 
 
 ### Would it be faster on separate machines?
 
-We expect throughput to grow with the number of shards, because Q2, Q4 and Q1, which are 68 percent of the workload, each go to a single shard and the shards could then work in parallel on their own CPUs and disks. We expect single-client latency not to improve, because the router hop and the wait for a second member would become real network delays. This is an expectation. We have not run it, and because we have not found what limits the cluster on one machine, we cannot prove that separate machines would remove the limit.
+We expect throughput to grow with the number of shards, because Q2, Q4 and Q1, which are 68 percent of the workload, each go to a single shard and the shards could then work in parallel on their own CPUs and disks. We expect single-client latency not to improve, because the router hop and the wait for a second member would become real network delays. This is an expectation. We have not run it. Our CPU test points to CPU contention as the limit on one machine, which separate machines would remove, but we did not measure disk, so we cannot prove it.
 
 ### Why do writes use majority acknowledgement?
 

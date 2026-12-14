@@ -1,0 +1,12 @@
+T2 VERIFY run=T2_L_wmajority, write concern w=majority, shard shardLahore
+  writes attempted by the isolated member : 5067
+  acknowledged to the client              : 1511
+  failed or timed out (not acknowledged)  : 3556
+  documents held by each member after the partition healed:
+    l1: 1512
+    l2: 1512
+    l3: 1512
+  acknowledged writes that survived       : 1511 of 1511
+  acknowledged writes lost                : 0
+
+RESULT: with w=majority, 1511 writes were acknowledged and 1511 survived; 0 lost.

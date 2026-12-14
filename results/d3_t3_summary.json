@@ -1,0 +1,20 @@
+{
+ "clients": 40,
+ "seats": 10,
+ "students": 30,
+ "rounds": 20,
+ "variants": {
+  "unsafe": {
+   "rounds": 20,
+   "rounds_rule_broken": 20,
+   "worst_oversell": 30,
+   "duplicate_enrolments": 197
+  },
+  "safe": {
+   "rounds": 20,
+   "rounds_rule_broken": 0,
+   "worst_oversell": 0,
+   "duplicate_enrolments": 0
+  }
+ }
+}

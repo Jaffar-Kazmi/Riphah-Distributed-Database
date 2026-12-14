@@ -1,0 +1,47 @@
+ Container riphah-ddb-loadgen-run-c125d21aae3b Creating 
+ Container riphah-ddb-loadgen-run-c125d21aae3b Created 
+T4 ROUTER TEST RUNNING start=08:11:25 duration=40s (one client, w=majority j=true)
+  t=  1s   acknowledged  133   failed    0
+  t=  2s   acknowledged  136   failed    0
+  t=  3s   acknowledged  129   failed    0
+  t=  4s   acknowledged  121   failed    0
+  t=  5s   acknowledged  141   failed    0
+  t=  6s   acknowledged  132   failed    0
+  t=  7s   acknowledged  142   failed    0
+  t=  8s   acknowledged  141   failed    0
+  t=  9s   acknowledged  130   failed    0
+  t= 10s   acknowledged  133   failed    0
+  t= 11s   acknowledged   80   failed    0
+  t= 12s   acknowledged    0   failed    0
+  t= 13s   acknowledged    0   failed    1
+  t= 14s   acknowledged    0   failed    0
+  t= 15s   acknowledged    0   failed    1
+  t= 16s   acknowledged    0   failed    0
+  t= 17s   acknowledged    0   failed    1
+  t= 18s   acknowledged    0   failed    0
+  t= 19s   acknowledged    0   failed    1
+  t= 20s   acknowledged    0   failed    0
+  t= 21s   acknowledged    0   failed    1
+  t= 22s   acknowledged    0   failed    0
+  t= 23s   acknowledged    0   failed    1
+  t= 24s   acknowledged    0   failed    0
+  t= 25s   acknowledged    0   failed    1
+  t= 26s   acknowledged    0   failed    0
+  t= 27s   acknowledged    0   failed    1
+  t= 28s   acknowledged    0   failed    0
+  t= 29s   acknowledged    0   failed    1
+  t= 30s   acknowledged    0   failed    0
+  t= 31s   acknowledged    0   failed    1
+  t= 32s   acknowledged    0   failed    0
+  t= 33s   acknowledged    0   failed    1
+  t= 34s   acknowledged    0   failed    0
+  t= 35s   acknowledged    0   failed    1
+  t= 36s   acknowledged    0   failed    0
+  t= 37s   acknowledged    0   failed    1
+  t= 38s   acknowledged   22   failed    0
+  t= 39s   acknowledged  133   failed    0
+  t= 40s   acknowledged  143   failed    0
+
+RESULT: writes failed from t=12.4s to t=36.5s (24.1 s without service); first acknowledged write after that at t=37.8s.
+acknowledged 1717, failed 13
+dropped the test collection t4_probe

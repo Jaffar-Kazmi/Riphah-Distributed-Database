@@ -1,0 +1,74 @@
+ Container riphah-ddb-loadgen-run-c22c70888063 Creating 
+ Container riphah-ddb-loadgen-run-c22c70888063 Created 
+WRITERS RUNNING run=T1_L start=08:02:25 duration=60s writers_per_campus=2 write concern w=majority j=true
+acknowledged writes in the last second:
+  t=  1s   Main    27   Lahore   113   Faisalabad   118
+  t=  2s   Main   170   Lahore   171   Faisalabad   171
+  t=  3s   Main   147   Lahore   147   Faisalabad   147
+  t=  4s   Main   159   Lahore   159   Faisalabad   160
+  t=  5s   Main   150   Lahore   151   Faisalabad   150
+  t=  6s   Main   156   Lahore   156   Faisalabad   156
+  t=  7s   Main   169   Lahore   170   Faisalabad   171
+  t=  8s   Main   146   Lahore   146   Faisalabad   146
+  t=  9s   Main    19   Lahore    20   Faisalabad    19
+  t= 10s   Main    15   Lahore    14   Faisalabad    15
+  t= 11s   Main   114   Lahore   114   Faisalabad   114
+  t= 12s   Main    16   Lahore    17   Faisalabad    16
+  t= 13s   Main    45   Lahore    44   Faisalabad    45
+  t= 14s   Main   107   Lahore   106   Faisalabad   107
+  t= 15s   Main    92   Lahore    92   Faisalabad    92
+  t= 16s   Main    71   Lahore    49   Faisalabad    70
+  t= 17s   Main   127   Lahore     0   Faisalabad   128
+  t= 18s   Main   136   Lahore     0   Faisalabad   137
+  t= 19s   Main   114   Lahore     0   Faisalabad   115
+  t= 20s   Main   110   Lahore     0   Faisalabad   110
+  t= 21s   Main   128   Lahore     0   Faisalabad   127
+  t= 22s   Main   164   Lahore     0   Faisalabad   164
+  t= 23s   Main   161   Lahore     0   Faisalabad   162
+  t= 24s   Main   153   Lahore     0   Faisalabad   153
+  t= 25s   Main    82   Lahore     0   Faisalabad    82
+  t= 26s   Main    17   Lahore     0   Faisalabad    18
+  t= 27s   Main    47   Lahore    39   Faisalabad    47
+  t= 28s   Main   111   Lahore   105   Faisalabad   109
+  t= 29s   Main   115   Lahore   119   Faisalabad   118
+  t= 30s   Main   115   Lahore   114   Faisalabad   115
+  t= 31s   Main    67   Lahore    66   Faisalabad    66
+  t= 32s   Main    17   Lahore    18   Faisalabad    17
+  t= 33s   Main    52   Lahore    51   Faisalabad    52
+  t= 34s   Main    86   Lahore    87   Faisalabad    86
+  t= 35s   Main    97   Lahore    96   Faisalabad    96
+  t= 36s   Main    86   Lahore    87   Faisalabad    86
+  t= 37s   Main    41   Lahore    42   Faisalabad    41
+  t= 38s   Main    65   Lahore    64   Faisalabad    66
+  t= 39s   Main    93   Lahore    91   Faisalabad    92
+  t= 40s   Main   104   Lahore   103   Faisalabad   103
+  t= 41s   Main   110   Lahore   110   Faisalabad   111
+  t= 42s   Main    29   Lahore    29   Faisalabad    28
+  t= 43s   Main    28   Lahore    30   Faisalabad    30
+  t= 44s   Main   104   Lahore   104   Faisalabad   101
+  t= 45s   Main    81   Lahore    81   Faisalabad    81
+  t= 46s   Main    91   Lahore    92   Faisalabad    92
+  t= 47s   Main    26   Lahore    26   Faisalabad    26
+  t= 48s   Main    18   Lahore    18   Faisalabad    19
+  t= 49s   Main    57   Lahore    57   Faisalabad    57
+  t= 50s   Main    94   Lahore    94   Faisalabad    93
+  t= 51s   Main   101   Lahore   100   Faisalabad   101
+  t= 52s   Main   123   Lahore   124   Faisalabad   126
+  t= 53s   Main   115   Lahore   116   Faisalabad   114
+  t= 54s   Main   109   Lahore   108   Faisalabad   108
+  t= 55s   Main    87   Lahore    87   Faisalabad    87
+  t= 56s   Main    95   Lahore    96   Faisalabad    95
+  t= 57s   Main   106   Lahore   107   Faisalabad   107
+  t= 58s   Main    95   Lahore    95   Faisalabad    95
+  t= 59s   Main   111   Lahore   111   Faisalabad   111
+  t= 60s   Main   113   Lahore   111   Faisalabad   112
+
+wrote /app/results/d3_t1_T1_L.csv
+
+SUMMARY BY CAMPUS (the longest pause is the longest time with no acknowledged write)
+  campus      attempts  acknowledged  failed  longest pause   where
+  Main            5586          5586       0         0.82 s   from t=0.0s to t=0.8s
+  Lahore          4449          4449       0        10.96 s   from t=15.6s to t=26.5s
+  Faisalabad      5683          5683       0         0.22 s   from t=9.1s to t=9.4s
+
+Next: after the killed container is started again, run t1-verify with the same run id.

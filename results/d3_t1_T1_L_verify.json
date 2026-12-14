@@ -1,0 +1,24 @@
+{
+ "run": "T1_L",
+ "lost_total": 0,
+ "campuses": {
+  "M": {
+   "acknowledged": 5586,
+   "stored": 5586,
+   "lost": 0,
+   "unacknowledged_but_stored": 0
+  },
+  "L": {
+   "acknowledged": 4449,
+   "stored": 4449,
+   "lost": 0,
+   "unacknowledged_but_stored": 0
+  },
+  "F": {
+   "acknowledged": 5683,
+   "stored": 5683,
+   "lost": 0,
+   "unacknowledged_but_stored": 0
+  }
+ }
+}

@@ -1,0 +1,8 @@
+T3 concurrency: 40 clients, 10 seats, 30 different students (so some students try twice), 20 rounds per variant, w=majority j=true
+
+  variant                                  rounds  rounds broken  worst oversell  duplicate enrolments
+  without safeguard (read, then write)         20             20              30                   197
+  with safeguard (conditional update)          20              0               0                     0
+
+dropped the test collection t3_course (use --keep to keep it)
+wrote results/d3_t3_rounds.csv and results/d3_t3_summary.json

@@ -1,0 +1,11 @@
+T2 run=T2_L_wmajority  shard=shardLahore  member to isolate=l1 (the current primary)  w=majority
+l1:27018 PRIMARY 2026-12-14T08:07:37.000Z
+l2:27018 SECONDARY 2026-12-14T08:07:37.000Z
+l3:27018 SECONDARY 2026-12-14T08:07:37.000Z
+DISCONNECT l1 from riphah-ddb_default at 13:07:54
+RECONNECT l1 to riphah-ddb_default at 13:08:34  (40 seconds cut off)
+writer finished at 13:09:04; waiting 45 s for the member to rejoin and roll back
+members after the partition healed:
+l1:27018 PRIMARY 2026-12-14T08:09:47.000Z
+l2:27018 SECONDARY 2026-12-14T08:09:47.000Z
+l3:27018 SECONDARY 2026-12-14T08:09:47.000Z

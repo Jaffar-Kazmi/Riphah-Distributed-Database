@@ -1,0 +1,27 @@
+{
+ "run": "T1_L",
+ "duration_s": 60,
+ "campuses": {
+  "M": {
+   "attempts": 5586,
+   "acknowledged": 5586,
+   "failed": 0,
+   "longest_pause_s": 0.82,
+   "pause_starts_at_s": 0.0
+  },
+  "L": {
+   "attempts": 4449,
+   "acknowledged": 4449,
+   "failed": 0,
+   "longest_pause_s": 10.96,
+   "pause_starts_at_s": 15.57
+  },
+  "F": {
+   "attempts": 5683,
+   "acknowledged": 5683,
+   "failed": 0,
+   "longest_pause_s": 0.22,
+   "pause_starts_at_s": 9.15
+  }
+ }
+}

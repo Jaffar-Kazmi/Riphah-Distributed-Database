@@ -1,0 +1,8 @@
+T1 VERIFY run=T1_L: acknowledged writes against writes stored in the cluster
+  campus       acknowledged  stored  lost  stored, never acknowledged
+  Main                 5586    5586     0                           0
+  Lahore               4449    4449     0                           0
+  Faisalabad           5683    5683     0                           0
+
+RESULT: no acknowledged write was lost.
+removed 15718 test documents (use --keep to keep them)

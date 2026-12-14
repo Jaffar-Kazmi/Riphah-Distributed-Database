@@ -1,0 +1,14 @@
+{
+ "run": "T2_L_wmajority",
+ "w": "majority",
+ "attempts": 5067,
+ "acknowledged": 1511,
+ "errors": 3556,
+ "survived": 1511,
+ "lost": 0,
+ "held_by_member": {
+  "l1": 1512,
+  "l2": 1512,
+  "l3": 1512
+ }
+}

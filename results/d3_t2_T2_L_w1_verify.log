@@ -1,0 +1,12 @@
+T2 VERIFY run=T2_L_w1, write concern w=1, shard shardLahore
+  writes attempted by the isolated member : 6976
+  acknowledged to the client              : 3331
+  failed or timed out (not acknowledged)  : 3645
+  documents held by each member after the partition healed:
+    l1: 2446
+    l2: 2446
+    l3: 2446
+  acknowledged writes that survived       : 2446 of 3331
+  acknowledged writes lost                : 885
+
+RESULT: with w=1, 3331 writes were acknowledged and 2446 survived; 885 lost.

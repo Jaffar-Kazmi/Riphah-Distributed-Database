@@ -1,0 +1,14 @@
+{
+ "run": "T2_L_w1",
+ "w": "1",
+ "attempts": 6976,
+ "acknowledged": 3331,
+ "errors": 3645,
+ "survived": 2446,
+ "lost": 885,
+ "held_by_member": {
+  "l1": 2446,
+  "l2": 2446,
+  "l3": 2446
+ }
+}
