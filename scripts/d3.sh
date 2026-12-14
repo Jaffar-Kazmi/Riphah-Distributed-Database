@@ -108,10 +108,10 @@ cmd_t2() {
 }
 
 cmd_t4() {
-  # Bonus: the router (mongos) is a single point of failure. Stop it for 15 seconds under write load.
+  # Bonus: the router (mongos) is a single point of failure. Stop it for about 25 seconds under write load.
   run="${1:-T4_router}"
   log="results/d3_t4_${run}.log"; ev="results/d3_t4_${run}_events.log"
-  echo "T4 bonus: stop the only router (mongos) for 15 seconds" | tee "$ev"
+  echo "T4 bonus: stop the only router (mongos) for about 25 seconds" | tee "$ev"
   $LG t4-run --run "$run" --duration 40 > "$log" 2>&1 &
   wp=$!
   wait_for "T4 ROUTER TEST RUNNING" "$log" || exit 1
